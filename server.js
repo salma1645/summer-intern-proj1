@@ -2,25 +2,21 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware to parse JSON request bodies
 app.use(express.json());
-
-// In-memory data store (resets when server restarts)
 let items = [
   { id: 1, name: 'Sample item' }
 ];
 
-// GET / - health check
+
 app.get('/', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// GET /items - return all items
+
 app.get('/items', (req, res) => {
   res.json({ items });
 });
 
-// POST /items - create a new item
 app.post('/items', (req, res) => {
   const { name } = req.body;
 
